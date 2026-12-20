@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cherry AFK Client</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Sign-in screen -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <img src="/favicon.svg" alt="" width="56" height="56">
+      <h1>Cherry AFK Client</h1>
+      <p class="muted">Enter the dashboard password that was set in the <code>ADMIN_PASSWORD</code> environment variable.</p>
+      <label for="login-password">Dashboard password</label>
+      <input id="login-password" name="password" type="password" class="input" autocomplete="current-password" required>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button id="login-submit" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      <p class="help">This is not your Microsoft or Minecraft password. Those are never entered here.</p>
+    </form>
+  </section>
+
+  <!-- Application shell -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <button id="nav-toggle" class="icon-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <img src="/favicon.svg" alt="" width="26" height="26">
+      <strong>Cherry AFK Client</strong>
+      <span id="ws-dot-top" class="dot" title="Live updates"></span>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar">
+        <div class="brand">
+          <img src="/favicon.svg" alt="" width="34" height="34">
+          <div>
+            <strong>Cherry AFK</strong>
+            <span class="muted small">Client manager</span>
+          </div>
+        </div>
+        <nav id="nav" aria-label="Main">
+          <a href="#/dashboard" data-view="dashboard">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </a>
+          <a href="#/accounts" data-view="accounts">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Accounts
+          </a>
+          <a href="#/servers" data-view="servers">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            Servers
+          </a>
+          <a href="#/connections" data-view="connections">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Connections
+          </a>
+          <a href="#/console" data-view="console">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Live console
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="ws-status"><span id="ws-dot" class="dot"></span><span id="ws-label">Connecting...</span></div>
+          <button id="logout-btn" class="btn btn-block" type="button">Sign out</button>
+        </div>
+      </aside>
+      <div id="backdrop" class="backdrop" hidden></div>
+
+      <main class="main">
+        <div id="auth-banner"></div>
+        <div id="view"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p class="noscript">Cherry AFK Client needs JavaScript enabled.</p></noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>
